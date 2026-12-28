@@ -1,16 +1,82 @@
+
 ---
+import MainLayout from "../layouts/MainLayout.astro";
+
+import Hero from "../components/Hero.astro";
+import ProjectCarousel from "../components/ProjectCarousel.astro";
+import SkillsSection from "../components/SkillsSection.astro";
+import ExperienceSection from "../components/ExperienceSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import { getCollection } from "astro:content";
+
+const base = import.meta.env.BASE_URL;
+
+const projects = (await getCollection("projects"))
+.filter((project) => project.data.featured)
+.sort((a, b) => a.data.order - b.data.order);
+
+
+// Education
+const education = [
+	{
+		period: "YYYY – YYYY",
+		title: "Maîtrise en Jeux Vidéo",
+		organization: "Université du Québec à Chicoutimi",
+		location: "Québec, Canada",
+		description:
+			"Graduate studies focused on video game development.",
+	},
+	{
+		period: "YYYY – YYYY",
+		title: "BUT Informatique",
+		organization: "IUT de Nantes",
+		location: "France",
+		description:
+			"Computer science studies focused on software development.",
+	},
+	{
+		period: "YYYY – YYYY",
+		title: "Baccalauréat en Développement de Jeux Vidéo",
+		organization: "Université du Québec à Chicoutimi",
+		location: "Québec, Canada",
+		description:
+			"Studies focused on video game programming and development.",
+	},
+];
+
+// Professional experience
+const experience = [
+	{
+		period: "22/04/2025 – 11/07/2025",
+		title: "Software Development Intern",
+		organization: "Nokia",
+		location: "Lannion, France",
+		description:
+			"Worked on CUDA optimization and GPU computing, contributing to the optimization of a CEVA-to-CUDA L1 code implementation.",
+	},
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Portfolio Sacha Chauvel</title>
-	</head>
-	<body>
-		<h1>Portfolio Sacha Chauvel</h1>
-	</body>
-</html>
+<MainLayout
+	title="Home"
+	description="Game developer portfolio showcasing projects, technical skills, education and professional experience."
+>
+
+	<Hero
+		name="Sacha Chauvel"
+		role="Game Developer · Gameplay & Systems Programming"
+		introduction="I'm a game developer passionate about gameplay programming, low-level optimization and building interactive experiences. I enjoy understanding how things work under the hood and turning technical challenges into working systems."
+	/>
+
+	<ProjectCarousel projects={projects} />
+
+	<SkillsSection />
+
+	<ExperienceSection
+		education={education}
+		experience={experience}
+	/>
+
+	<ContactSection email="your.email@example.com" />
+
+</MainLayout>

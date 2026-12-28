@@ -1,0 +1,89 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import ProjectFilters from "../../components/ProjectFilters.astro";
+
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects"))
+    .sort((a, b) => a.data.order - b.data.order);
+
+const categories = [
+    ...new Set(projects.map((project) => project.data.category)),
+];
+---
+
+<MainLayout
+        title="Projects | Portfolio"
+        description="A selection of my game development and programming projects."
+>
+    <section class="section">
+        <div class="container">
+            <header class="gallery-header">
+                <p class="section-eyebrow">Portfolio</p>
+                <h1>My Projects</h1>
+                <p>
+                    A selection of projects I've worked on, from game development
+                    to performance programming.
+                </p>
+            </header>
+
+            <ProjectFilters categories={categories} />
+
+            <div class="project-grid">
+                {projects.map((project) => (
+                        <ProjectCard project={project} />
+                ))}
+            </div>
+
+            <p class="empty-message" data-empty-message hidden>
+                No projects match your search.
+            </p>
+        </div>
+    </section>
+</MainLayout>
+
+<style>
+    .gallery-header {
+        max-width: 750px;
+        margin-bottom: 3rem;
+    }
+
+    .gallery-header h1 {
+        margin: .5rem 0 1rem;
+        font-size: clamp(2.5rem, 6vw, 4rem);
+    }
+
+    .gallery-header p:last-child {
+        color: var(--color-text-secondary);
+        line-height: 1.7;
+    }
+
+    .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .project-card[hidden] {
+        display: none;
+    }
+
+    .empty-message {
+        margin-top: 3rem;
+        color: var(--color-text-secondary);
+        text-align: center;
+    }
+
+    @media (max-width: 900px) {
+        .project-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .project-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

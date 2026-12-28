@@ -1,0 +1,152 @@
+
+---
+const base = import.meta.env.BASE_URL;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+    <div class="container footer">
+
+        <div class="footer__main">
+            <a class="footer__brand" href={base}>
+                Sacha Chauvel<span>.</span>
+            </a>
+
+            <p class="footer__description">
+                Game developer passionate about building
+                interactive experiences and solving technical challenges.
+            </p>
+        </div>
+
+        <div class="footer__links">
+            <a href={`${base}projects/`}>Projects</a>
+            <a href={`${base}about/`}>About</a>
+            <a href={`${base}#contact`}>Contact</a>
+        </div>
+
+        <div class="footer__socials">
+            <a
+                    href="https://github.com/afissard"
+                    target="_blank"
+                    rel="noopener noreferrer"
+            >
+                GitHub ↗
+            </a>
+
+            <a
+                    href="https://www.linkedin.com/in/sacha-chauvel/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+            >
+                LinkedIn ↗
+            </a>
+
+            <a href="mailto:sacha.chauvel+portfolio@gmail.com">
+                Email ↗
+            </a>
+        </div>
+
+        <div class="footer__bottom">
+            <p>© {currentYear} Sacha Chauvel. All rights reserved.</p>
+
+            <a href="#top">Back to top ↑</a>
+        </div>
+
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        margin-top: auto;
+        padding-block: var(--spacing-2xl) var(--spacing-lg);
+
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .footer {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: var(--spacing-xl);
+    }
+
+    .footer__brand {
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+        letter-spacing: -0.05em;
+    }
+
+    .footer__brand span {
+        color: var(--color-accent);
+    }
+
+    .footer__description {
+        max-width: 350px;
+        margin-top: var(--spacing-sm);
+
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .footer__links,
+    .footer__socials {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+
+        font-size: var(--font-size-sm);
+    }
+
+    .footer__links a,
+    .footer__socials a {
+        color: var(--color-text-secondary);
+        transition: color var(--transition-fast);
+    }
+
+    .footer__links a:hover,
+    .footer__socials a:hover {
+        color: var(--color-accent);
+    }
+
+    .footer__bottom {
+        grid-column: 1 / -1;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--spacing-md);
+
+        padding-top: var(--spacing-lg);
+        margin-top: var(--spacing-md);
+
+        border-top: 1px solid var(--color-border);
+
+        color: var(--color-text-muted);
+        font-size: var(--font-size-sm);
+    }
+
+    .footer__bottom p {
+        margin: 0;
+    }
+
+    .footer__bottom a:hover {
+        color: var(--color-text-primary);
+    }
+
+    @media (max-width: 768px) {
+        .footer {
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .footer__main {
+            grid-column: 1 / -1;
+        }
+
+        .footer__bottom {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>

@@ -1,0 +1,338 @@
+
+---
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname;
+
+const navigation = [
+    {
+        label: "Home",
+        href: base,
+        path: base,
+    },
+    {
+        label: "Projects",
+        href: `${base}projects/`,
+        path: `${base}projects/`,
+    },
+    {
+        label: "About",
+        href: `${base}about/`,
+        path: `${base}about/`,
+    },
+];
+---
+
+<header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+
+        <!-- Logo / Name -->
+        <a class="navbar__brand" href={base} aria-label="Go to homepage">
+            <span class="navbar__brand-name">Sacha Chauvel</span>
+            <span class="navbar__brand-dot">.</span>
+        </a>
+
+        <!-- Mobile menu button -->
+        <button
+                class="navbar__toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation links -->
+        <div class="navbar__menu" id="primary-navigation">
+
+            <div class="navbar__links">
+                {
+                    navigation.map((item) => (
+                            <a
+                                    href={item.href}
+                                    class:list={[
+                                        "navbar__link",
+                                        { "navbar__link--active": currentPath === item.path },
+                                    ]}
+                                    aria-current={currentPath === item.path ? "page" : undefined}
+                            >
+                                {item.label}
+                            </a>
+                    ))
+                }
+            </div>
+
+            <a class="navbar__contact" href={`${base}about/#contact`}>
+                Get in touch
+                <span aria-hidden="true">↗</span>
+            </a>
+
+        </div>
+    </nav>
+</header>
+
+<script>
+    const toggle = document.querySelector<HTMLButtonElement>(
+        ".navbar__toggle"
+    );
+
+    const menu = document.querySelector<HTMLDivElement>(
+        ".navbar__menu"
+    );
+
+    if (toggle && menu) {
+        menu.dataset.enhanced = "true";
+        const closeMenu = () => {
+            menu.classList.remove("navbar__menu--open");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "Open navigation menu");
+        };
+
+        const openMenu = () => {
+            menu.classList.add("navbar__menu--open");
+            toggle.setAttribute("aria-expanded", "true");
+            toggle.setAttribute("aria-label", "Close navigation menu");
+        };
+
+        toggle.addEventListener("click", () => {
+            const isOpen =
+                toggle.getAttribute("aria-expanded") === "true";
+
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+
+        menu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeMenu();
+                toggle.focus();
+            }
+        });
+
+        document.addEventListener("click", (event) => {
+            if (
+                event.target instanceof Node &&
+                !menu.contains(event.target) &&
+                !toggle.contains(event.target)
+            ) {
+                closeMenu();
+            }
+        });
+
+        // Close the menu when returning to desktop width.
+        window.matchMedia("(min-width: 769px)").addEventListener(
+            "change",
+            closeMenu
+        );
+    }
+</script>
+
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+
+        height: var(--navbar-height);
+
+        background: rgb(17 19 24 / 90%);
+        border-bottom: 1px solid var(--color-border);
+
+        backdrop-filter: blur(12px);
+    }
+
+    .navbar {
+        height: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* Brand */
+
+    .navbar__brand {
+        display: inline-flex;
+        align-items: center;
+
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+        letter-spacing: -0.05em;
+    }
+
+    .navbar__brand-dot {
+        color: var(--color-accent);
+    }
+
+    /* Navigation menu */
+
+    .navbar__menu {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xl);
+    }
+
+    .navbar__links {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-lg);
+    }
+
+    .navbar__link {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+        transition: color var(--transition-fast);
+    }
+
+    .navbar__link:hover,
+    .navbar__link--active {
+        color: var(--color-text-primary);
+    }
+
+    .navbar__link--active {
+        font-weight: 600;
+    }
+
+    /* Contact button */
+
+    .navbar__contact {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+
+        padding: 0.65rem 1rem;
+
+        color: var(--color-background);
+        background: var(--color-accent);
+
+        border-radius: var(--radius-sm);
+
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+
+        transition: background var(--transition-fast);
+    }
+
+    .navbar__contact:hover {
+        background: var(--color-accent-hover);
+    }
+
+    /* Mobile toggle */
+
+    .navbar__toggle {
+        display: none;
+
+        width: 42px;
+        height: 42px;
+
+        padding: 10px;
+
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+
+        background: transparent;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+
+        cursor: pointer;
+    }
+
+    .navbar__toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+
+        background: var(--color-text-primary);
+
+        transition:
+                transform var(--transition-normal),
+                opacity var(--transition-normal);
+    }
+
+    /* Responsive navigation */
+
+    @media (max-width: 768px) {
+        .navbar__toggle {
+            display: flex;
+        }
+
+        .navbar__menu {
+            position: absolute;
+            top: var(--navbar-height);
+            left: 0;
+            right: 0;
+
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--spacing-lg);
+
+            padding: var(--spacing-lg);
+
+            background: var(--color-background);
+            border-bottom: 1px solid var(--color-border);
+
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(-10px);
+
+            pointer-events: none;
+
+            transition:
+                    opacity var(--transition-normal),
+                    transform var(--transition-normal),
+                    visibility var(--transition-normal);
+        }
+
+        .navbar__menu--open {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .navbar__links {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        .navbar__link {
+            display: block;
+            padding: 0.9rem 0;
+
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .navbar__contact {
+            justify-content: center;
+        }
+    }
+
+    /* Without JavaScript, the mobile links remain accessible. */
+    /*
+    .navbar__menu[data-enhanced="true"] {
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+    }
+
+    .navbar__menu[data-enhanced="true"].navbar__menu--open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+    */
+</style>

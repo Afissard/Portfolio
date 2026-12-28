@@ -1,0 +1,197 @@
+
+/* =========================================
+   Design tokens
+========================================= */
+
+:root {
+    /* Colors */
+    --color-background: #111318;
+    --color-surface: #1a1d24;
+    --color-surface-hover: #242832;
+
+    --color-text-primary: #f1f2f4;
+    --color-text-secondary: #a0a5b1;
+    --color-text-muted: #707783;
+
+    --color-accent: #e6a04b;
+    --color-accent-hover: #f0b76e;
+
+    --color-border: #30343e;
+
+    /* Typography */
+    --font-primary: Inter, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --font-mono: "JetBrains Mono", monospace;
+
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 3rem;
+
+    /* Layout */
+    --container-width: 1200px;
+    --navbar-height: 72px;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 5rem;
+
+    /* Borders */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* Effects */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+}
+
+/* =========================================
+   Reset
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--navbar-height) + 1rem);
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+}
+
+/* =========================================
+   Base elements
+========================================= */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.2;
+}
+
+/* =========================================
+   Accessibility
+========================================= */
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+::selection {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+/* =========================================
+   Reusable utilities
+========================================= */
+
+.container {
+    width: min(
+            calc(100% - 2 * var(--spacing-lg)),
+            var(--container-width)
+    );
+
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: var(--spacing-2xl);
+}
+
+.text-secondary {
+    color: var(--color-text-secondary);
+}
+
+.accent {
+    color: var(--color-accent);
+}
+
+/* =========================================
+   Responsive typography
+========================================= */
+
+@media (max-width: 768px) {
+    :root {
+        --font-size-3xl: 2.25rem;
+        --spacing-2xl: 3.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   Shared section styles
+========================================= */
+
+.section-heading {
+    margin-bottom: var(--spacing-xl);
+}
+
+.section-heading h2 {
+    margin-bottom: var(--spacing-xs);
+    font-size: var(--font-size-3xl);
+}
+
+.section-eyebrow {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.08em;
+}

@@ -1,0 +1,226 @@
+
+---
+const base = import.meta.env.BASE_URL;
+
+interface Props {
+    name?: string;
+    role?: string;
+    introduction?: string;
+    image?: string;
+}
+
+const {
+    name = "Your Name",
+    role = "Game Developer & Programmer",
+    introduction = "I build interactive experiences, develop gameplay systems and enjoy solving complex technical problems.",
+    image = `${base}images/profile/portrait.webp`,
+} = Astro.props;
+---
+
+<section class="hero container section">
+    <div class="hero__content">
+
+        <p class="hero__eyebrow">
+            <span class="hero__status"></span>
+            AVAILABLE FOR OPPORTUNITIES
+        </p>
+
+        <h1>
+            Hi, I'm <span>{name}</span>.
+        </h1>
+
+        <h2>{role}</h2>
+
+        <p class="hero__description">
+            {introduction}
+        </p>
+
+        <div class="hero__actions">
+            <a href={`${base}projects/`} class="button button--primary">
+                Explore my projects
+                <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+                    href={`${base}cv.pdf`}
+                    class="button button--secondary"
+                    target="_blank"
+            >
+                Download CV
+                <span aria-hidden="true">↓</span>
+            </a>
+        </div>
+
+        <div class="hero__socials">
+            <a href="https://github.com/YOUR_USERNAME">
+                GitHub ↗
+            </a>
+
+            <a href="https://www.linkedin.com/in/YOUR_USERNAME">
+                LinkedIn ↗
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero__visual">
+        <img
+                src={image}
+                alt={`Portrait of ${name}`}
+                width="480"
+                height="560"
+                fetchpriority="high"
+        />
+
+        <div class="hero__visual-label">
+            <span>01 / INTRODUCTION</span>
+            <span>GAME DEVELOPMENT</span>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+        gap: var(--spacing-2xl);
+
+        min-height: 600px;
+    }
+
+    .hero__content {
+        max-width: 650px;
+    }
+
+    .hero__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+
+        color: var(--color-text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-sm);
+        letter-spacing: 0.06em;
+    }
+
+    .hero__status {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #68c58a;
+    }
+
+    .hero h1 {
+        margin: var(--spacing-lg) 0;
+        font-size: clamp(2.8rem, 6vw, 5rem);
+        letter-spacing: -0.06em;
+    }
+
+    .hero h1 span {
+        color: var(--color-accent);
+    }
+
+    .hero h2 {
+        color: var(--color-text-secondary);
+        font-size: clamp(1.2rem, 2vw, 1.7rem);
+        font-weight: 500;
+    }
+
+    .hero__description {
+        max-width: 550px;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-lg);
+        line-height: 1.8;
+    }
+
+    .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-xl);
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+
+        padding: 0.85rem 1.2rem;
+        border-radius: var(--radius-sm);
+
+        font-weight: 600;
+        transition: var(--transition-fast);
+    }
+
+    .button--primary {
+        background: var(--color-accent);
+        color: var(--color-background);
+    }
+
+    .button--primary:hover {
+        background: var(--color-accent-hover);
+    }
+
+    .button--secondary {
+        border: 1px solid var(--color-border);
+    }
+
+    .button--secondary:hover {
+        background: var(--color-surface);
+    }
+
+    .hero__socials {
+        display: flex;
+        gap: var(--spacing-lg);
+        margin-top: var(--spacing-xl);
+
+        color: var(--color-text-muted);
+        font-size: var(--font-size-sm);
+    }
+
+    .hero__socials a:hover {
+        color: var(--color-accent);
+    }
+
+    .hero__visual {
+        position: relative;
+        max-width: 420px;
+        width: 100%;
+        justify-self: end;
+    }
+
+    .hero__visual img {
+        width: 100%;
+        aspect-ratio: 6 / 7;
+        object-fit: cover;
+
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+    }
+
+    .hero__visual-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+
+        margin-top: var(--spacing-sm);
+
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero {
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+            min-height: auto;
+        }
+
+        .hero__visual {
+            justify-self: start;
+            max-width: 350px;
+        }
+    }
+</style>

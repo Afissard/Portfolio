@@ -1,0 +1,126 @@
+
+---
+const skillGroups = [
+    {
+        category: "Programming Languages",
+        description: "Languages I use to build software and games.",
+        skills: ["C++", "C", "Go", "Python", "Java", "JavaScript", "SQL"],
+    },
+    {
+        category: "Game Development",
+        description: "Engines and technologies for interactive experiences.",
+        skills: ["Unreal Engine", "Godot", "Blueprints", "Gameplay Systems"],
+    },
+    {
+        category: "Performance & Computing",
+        description: "Low-level programming and optimization.",
+        skills: ["CUDA", "GPU Programming", "Nsight", "Multithreading"],
+    },
+    {
+        category: "Tools & Environment",
+        description: "Tools and environments used in development.",
+        skills: ["Git", "Perforce", "Rider", "Linux", "Windows", "CMake"],
+    },
+];
+---
+
+<section class="skills-section container section" id="skills">
+
+    <div class="section-heading">
+        <p class="section-eyebrow">WHAT I WORK WITH</p>
+        <h2>Technical Skills</h2>
+        <p class="text-secondary">
+            Technologies and tools I use to bring ideas to life.
+        </p>
+    </div>
+
+    <div class="skills-grid">
+
+        {skillGroups.map((group, index) => (
+                <article class="skill-group">
+
+        <span class="skill-group__number">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+
+                    <h3>{group.category}</h3>
+
+                    <p>{group.description}</p>
+
+                    <div class="skill-group__tags">
+                        {group.skills.map((skill) => (
+                                <span class="skill-tag">{skill}</span>
+                        ))}
+                    </div>
+
+                </article>
+        ))}
+
+    </div>
+
+</section>
+
+<style>
+    .section-heading {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .section-heading h2 {
+        margin-bottom: var(--spacing-xs);
+        font-size: var(--font-size-3xl);
+    }
+
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--spacing-md);
+    }
+
+    .skill-group {
+        position: relative;
+        padding: var(--spacing-lg);
+
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+    }
+
+    .skill-group__number {
+        color: var(--color-accent);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-sm);
+    }
+
+    .skill-group h3 {
+        margin: var(--spacing-md) 0 var(--spacing-xs);
+        font-size: var(--font-size-lg);
+    }
+
+    .skill-group p {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .skill-group__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: var(--spacing-md);
+    }
+
+    .skill-tag {
+        padding: 0.35rem 0.7rem;
+
+        background: var(--color-surface-hover);
+        border-radius: var(--radius-sm);
+
+        color: var(--color-text-primary);
+        font-size: var(--font-size-sm);
+    }
+
+    @media (max-width: 640px) {
+        .skills-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

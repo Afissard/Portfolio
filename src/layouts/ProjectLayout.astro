@@ -1,0 +1,235 @@
+---
+import MainLayout from "./MainLayout.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+
+const base = import.meta.env.BASE_URL;
+
+const coverUrl = `${base}${data.cover.replace(/^\/+/, "")}`;
+
+const projectLinks = [
+    { label: "GitHub", url: data.links?.github },
+    { label: "Steam", url: data.links?.steam },
+    { label: "Trailer", url: data.links?.trailer },
+    { label: "Itch.io", url: data.links?.itch },
+].filter((link) => link.url);
+---
+
+<MainLayout
+        title={`${data.title} | Portfolio`}
+        description={data.description}
+>
+    <article class="project-page">
+        <div class="container">
+
+            <a class="back-link" href={`${base}projects/`}>
+                ← Back to projects
+            </a>
+
+            <header class="project-header">
+                <p class="project-category">{data.category}</p>
+
+                <h1>{data.title}</h1>
+
+                <p class="project-description">
+                    {data.description}
+                </p>
+
+                <div class="project-tags">
+                    {data.tags.map((tag) => (
+                            <span class="tag">{tag}</span>
+                    ))}
+                </div>
+
+                <div class="project-meta">
+                    {data.role && (
+                            <div>
+                                <span>Role</span>
+                                <strong>{data.role}</strong>
+                            </div>
+                    )}
+
+                    {data.team && (
+                            <div>
+                                <span>Team</span>
+                                <strong>{data.team}</strong>
+                            </div>
+                    )}
+
+                    {data.period && (
+                            <div>
+                                <span>Period</span>
+                                <strong>{data.period}</strong>
+                            </div>
+                    )}
+                </div>
+
+                {projectLinks.length > 0 && (
+                        <div class="project-links">
+                            {projectLinks.map((link) => (
+                                    <a
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                    >
+                                        {link.label} ↗
+                                    </a>
+                            ))}
+                        </div>
+                )}
+            </header>
+
+            <img
+                    class="project-cover"
+                    src={coverUrl}
+                    alt={data.coverAlt}
+            />
+
+            <div class="project-content">
+                <slot />
+            </div>
+
+            {data.technologies.length > 0 && (
+                    <section class="project-technologies">
+                        <h2>Technologies</h2>
+
+                        <div class="project-tags">
+                            {data.technologies.map((technology) => (
+                                    <span class="tag">{technology}</span>
+                            ))}
+                        </div>
+                    </section>
+            )}
+
+            {data.platforms.length > 0 && (
+                    <section class="project-platforms">
+                        <h2>Platforms</h2>
+                        <p>{data.platforms.join(", ")}</p>
+                    </section>
+            )}
+
+        </div>
+    </article>
+</MainLayout>
+
+<style>
+    .project-page {
+        padding: 3rem 0 6rem;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 3rem;
+        color: var(--color-text-secondary);
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        color: var(--color-accent);
+    }
+
+    .project-header {
+        max-width: 850px;
+        margin-bottom: 3rem;
+    }
+
+    .project-category {
+        color: var(--color-accent);
+        font-size: .9rem;
+        font-weight: 600;
+    }
+
+    .project-header h1 {
+        margin: .5rem 0 1rem;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .project-description {
+        color: var(--color-text-secondary);
+        font-size: 1.2rem;
+        line-height: 1.7;
+    }
+
+    .project-tags,
+    .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        margin-top: 1.5rem;
+    }
+
+    .tag {
+        padding: .4rem .8rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        color: var(--color-text-secondary);
+        font-size: .85rem;
+    }
+
+    .project-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .project-meta div {
+        display: grid;
+        gap: .3rem;
+    }
+
+    .project-meta span {
+        color: var(--color-text-muted);
+        font-size: .85rem;
+    }
+
+    .project-links a {
+        color: var(--color-accent);
+        text-decoration: none;
+    }
+
+    .project-cover {
+        display: block;
+        width: 100%;
+        max-height: 600px;
+        object-fit: cover;
+        border-radius: var(--radius-lg);
+    }
+
+    .project-content {
+        max-width: 800px;
+        margin: 4rem auto;
+        color: var(--color-text-secondary);
+        line-height: 1.8;
+    }
+
+    .project-content h2,
+    .project-content h3 {
+        margin: 2.5rem 0 1rem;
+        color: var(--color-text-primary);
+    }
+
+    .project-content p {
+        margin: 1rem 0;
+    }
+
+    .project-content ul {
+        padding-left: 1.5rem;
+    }
+
+    .project-technologies,
+    .project-platforms {
+        margin-top: 3rem;
+    }
+
+    .project-technologies h2,
+    .project-platforms h2 {
+        margin-bottom: 1rem;
+    }
+</style>

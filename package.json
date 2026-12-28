@@ -12,7 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "astro": "^7.5.2",
+    "embla-carousel": "^8.6.0"
   },
   "devDependencies": {
     "prettier": "^3.10.3",
