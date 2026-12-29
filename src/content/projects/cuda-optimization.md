@@ -2,7 +2,7 @@
 title: "CUDA Optimization"
 description: "GPU programming and CUDA optimization work carried out during my internship at Nokia."
 category: "Performance Programming"
-cover: "/images/projects/cuda-optimization/cover.png"
+cover: "/images/projects/cover.jpg"
 coverAlt: "CUDA optimization project illustration"
 tags:
   - C++

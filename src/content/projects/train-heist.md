@@ -2,7 +2,7 @@
 title: "Train Heist"
 description: "A multiplayer western-inspired game featuring train combat, enemy AI and progressively detaching wagons."
 category: "Game Development"
-cover: "/images/projects/train-heist/cover.png"
+cover: "/images/projects/cover.jpg"
 coverAlt: "Train Heist gameplay screenshot"
 tags:
   - Unreal Engine

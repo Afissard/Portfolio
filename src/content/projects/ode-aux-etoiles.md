@@ -2,7 +2,7 @@
 title: "Ôde aux étoiles"
 description: "A game developed as part of the Code Game Jam 2025."
 category: "Game Jam"
-cover: "/images/projects/ode-aux-etoiles/cover.png"
+cover: "/images/projects/cover.jpg"
 coverAlt: "Ôde aux étoiles gameplay screenshot"
 tags:
   - Game Jam

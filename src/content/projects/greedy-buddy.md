@@ -4,7 +4,7 @@ description: "A chaotic cooperative train heist game where players must work tog
 
 category: "Game Development"
 
-cover: "/images/projects/greedy-buddy/cover.png"
+cover: "/images/projects/cover.jpg"
 coverAlt: "Greedy Buddy gameplay screenshot"
 
 tags:
